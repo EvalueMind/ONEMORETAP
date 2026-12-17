@@ -1,0 +1,6 @@
+{
+  "name": "One More Tap",
+  "description": "A minimalist, relaxing 4x4 Lights Out puzzle game with multiple modes, themes, and daily geometric collection artwork.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
