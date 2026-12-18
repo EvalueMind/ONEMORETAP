@@ -8,6 +8,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      STORE_PASSWORD: OneMoreTap2026!
+      KEY_PASSWORD: OneMoreTap2026!
+      KEYSTORE_PATH: my-upload-key.jks
 
     steps:
       - name: Checkout code
@@ -27,11 +31,21 @@ jobs:
           keytool -genkeypair -v -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
           keytool -genkeypair -v -keystore app/debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
 
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug
+      - name: Create release keystore
+        run: |
+          keytool -genkeypair -v -keystore my-upload-key.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000 -storepass $STORE_PASSWORD -keypass $KEY_PASSWORD -dname "CN=One More Tap,O=One More Tap,C=ZA"
 
-      - name: Upload APK
+      - name: Build Release APK
+        run: ./gradlew assembleRelease
+
+      - name: Upload Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: One-More-Tap-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: One-More-Tap-Release-APK
+          path: app/build/outputs/apk/release/app-release.apk
+
+      - name: Upload Release Keystore - SAVE THIS FILE
+        uses: actions/upload-artifact@v4
+        with:
+          name: my-upload-key-jks-KEEP-SAFE
+          path: my-upload-key.jks
